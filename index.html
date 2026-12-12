@@ -3,16 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>노희선 · 포트폴리오</title>
+  <title>Mariner's Log · 노희선</title>
   <meta name="description" content="비개발자에서 AI 앱 개발자로, 1년의 기록 — 노희선 포트폴리오">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
 
+  <!-- 항해 진행 바: 스크롤 위치만큼 채워짐 -->
+  <div class="voyage-bar" aria-hidden="true"><span id="voyage-fill"></span></div>
+
   <header class="site-header" id="site-header">
     <nav class="navbar" aria-label="주 메뉴">
-      <a href="#hero" class="logo">노희선</a>
+      <a href="#cover" class="logo">Mariner's Log</a>
 
       <button class="hamburger" id="hamburger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">
         <span></span><span></span><span></span>
@@ -25,109 +31,145 @@
         <li><a href="#contact" class="nav-link">Contact</a></li>
       </ul>
 
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="다크 모드 전환">🌙</button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="다크 모드 전환">Dark</button>
     </nav>
   </header>
 
   <main>
-    <!-- Hero -->
-    <section id="hero" class="hero reveal">
+    <!-- Cover -->
+    <section id="cover" class="post cover reveal">
       <div class="container">
-        <p class="hero-greeting">안녕하세요!</p>
-        <h1 class="hero-title">비개발자에서 <span class="accent">AI 앱 개발자</span>로,<br>1년의 기록</h1>
-        <p class="hero-sub">Python, Git, Docker, LLM API로 직접 만든 프로젝트들을 소개합니다.</p>
-        <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
-          <a href="#contact" class="btn btn-outline">연락하기</a>
+        <p class="kicker">Log No.01 · 2026</p>
+        <h1 class="cover-title">Mariner's<br><em>Log</em></h1>
+        <p class="cover-sub">비개발자에서 AI 앱 개발자로,<br>1년의 기록.</p>
+        <div class="cover-cta">
+          <a href="#projects" class="btn btn-solid">항해 기록 보기</a>
+          <a href="#contact" class="btn btn-line">연락하기</a>
         </div>
       </div>
     </section>
 
     <!-- About -->
-    <section id="about" class="section reveal">
-      <div class="container about-grid">
-        <div class="profile">
-          <img src="images/profile-placeholder.svg" alt="노희선의 프로필 사진 (사진 준비 중)" class="profile-img">
-        </div>
-        <div class="about-text">
-          <h2 class="section-title">About Me</h2>
-          <p>개발을 전혀 모르던 상태에서 시작해, 코디세이 AI 과정을 거치며 터미널·Git·Python부터 LLM 기반 웹 서비스 배포까지 직접 만들어 왔습니다.</p>
-          <p>작은 CLI 도구에서 출발해 웹 서비스, 데이터 분석, 팀 프로젝트로 범위를 넓혔습니다. 모든 프로젝트에 "무엇을 만들었고, 내가 무엇을 맡았는지"를 함께 적었습니다.</p>
+    <section id="about" class="post reveal">
+      <div class="container post-grid">
+        <figure class="portrait">
+          <img src="images/profile-placeholder.svg" alt="노희선의 프로필 사진 (사진 준비 중)" class="portrait-img">
+          <figcaption>Look 01 — Mariner</figcaption>
+        </figure>
+        <div class="post-text">
+          <p class="kicker">About</p>
+          <h2 class="post-title">개발을 몰랐던 사람이<br>배를 띄우기까지</h2>
+          <p>터미널도, Git도, Docker도 처음이었습니다. 코디세이 AI 과정에서 이것들을 하나씩 손으로 익히며 작은 CLI 도구에서 시작해 웹 서비스, 데이터 분석, 팀 프로젝트까지 범위를 넓혔습니다.</p>
+          <p>모든 프로젝트에 "무엇을 만들었고, 내가 무엇을 맡았는지"를 함께 적었습니다.</p>
         </div>
       </div>
     </section>
 
     <!-- Skills -->
-    <section id="skills" class="section section-alt reveal">
+    <section id="skills" class="post post-alt reveal">
       <div class="container">
-        <h2 class="section-title">Skills</h2>
-        <ul class="skill-list">
-          <li class="skill-item">Python</li>
-          <li class="skill-item">Git / GitHub</li>
-          <li class="skill-item">Terminal (Linux CLI)</li>
-          <li class="skill-item">Docker</li>
-          <li class="skill-item">HTML / CSS / JavaScript</li>
-          <li class="skill-item">LLM API (OpenAI 호환)</li>
-          <li class="skill-item">LangGraph</li>
-          <li class="skill-item">Vercel 배포</li>
-          <li class="skill-item">데이터 분석 (시계열)</li>
+        <p class="kicker">Materials</p>
+        <h2 class="post-title">쓰는 재료</h2>
+        <ul class="tag-list">
+          <li class="tag">#Python</li>
+          <li class="tag">#Git</li>
+          <li class="tag">#Terminal</li>
+          <li class="tag">#Docker</li>
+          <li class="tag">#HTML</li>
+          <li class="tag">#CSS</li>
+          <li class="tag">#JavaScript</li>
+          <li class="tag">#LLM_API</li>
+          <li class="tag">#LangGraph</li>
+          <li class="tag">#Vercel</li>
+          <li class="tag">#데이터분석</li>
         </ul>
       </div>
     </section>
 
     <!-- Projects -->
-    <section id="projects" class="section reveal">
+    <section id="projects" class="post reveal">
       <div class="container">
-        <h2 class="section-title">Projects</h2>
+        <p class="kicker">Collection</p>
+        <h2 class="post-title">항해 기록 — 대표 프로젝트</h2>
+        <p class="note">팀 작업은 "내가 맡은 부분"을 따로 적었습니다. 칸이 "확인 필요"인 것은 아직 채우지 못한 내용입니다.</p>
 
-        <h3 class="sub-title">대표 프로젝트 (팀 작업 포함)</h3>
-        <div class="grid">
-          <article class="card">
-            <h4 class="card-title">브랜드 아이덴티티 생성기 (팀)</h4>
-            <p class="card-role"><strong>내가 맡은 부분:</strong> 결과 저장 &amp; 에러 처리 통합 (step5)</p>
-            <p class="card-desc">브랜드 브리프 하나로 네이밍·슬로건·컬러 팔레트를 AI로 생성하는 CLI.</p>
-            <a href="https://github.com/linkcontent7-huisun/A2-1" class="card-link" target="_blank" rel="noopener">저장소 →</a>
+        <div class="feed">
+          <article class="look">
+            <p class="look-no">Look 01 · 팀</p>
+            <h3 class="look-title">브랜드 아이덴티티 생성기</h3>
+            <dl class="look-meta">
+              <dt>문제</dt><dd>브랜드 이름·컬러를 정하는 데 드는 시간</dd>
+              <dt>내 역할</dt><dd>결과 저장 &amp; 에러 처리 통합 (step5)</dd>
+              <dt>결과</dt><dd>확인 필요</dd>
+              <dt>기술</dt><dd>#CLI</dd>
+            </dl>
+            <a href="https://github.com/linkcontent7-huisun/A2-1" class="look-link" target="_blank" rel="noopener">저장소 →</a>
           </article>
-          <article class="card">
-            <h4 class="card-title">AI 뉴스 트렌드 리포트 (팀)</h4>
-            <p class="card-role"><strong>내가 맡은 부분:</strong> [확인 필요]</p>
-            <p class="card-desc">뉴스를 수집·정제해 AI로 요약·분석하는 CLI 파이프라인.</p>
-            <a href="https://github.com/linkcontent7-huisun/A2-2" class="card-link" target="_blank" rel="noopener">저장소 →</a>
+
+          <article class="look">
+            <p class="look-no">Look 02 · 팀</p>
+            <h3 class="look-title">AI 뉴스 트렌드 리포트</h3>
+            <dl class="look-meta">
+              <dt>문제</dt><dd>확인 필요</dd>
+              <dt>내 역할</dt><dd>확인 필요</dd>
+              <dt>결과</dt><dd>확인 필요</dd>
+              <dt>기술</dt><dd>#CLI</dd>
+            </dl>
+            <a href="https://github.com/linkcontent7-huisun/A2-2" class="look-link" target="_blank" rel="noopener">저장소 →</a>
           </article>
-          <article class="card">
-            <h4 class="card-title">고객 리뷰 감정 분석 대시보드 (팀)</h4>
-            <p class="card-role"><strong>내가 맡은 부분:</strong> [확인 필요]</p>
-            <p class="card-desc">고객 리뷰를 감정 분석해 키워드와 개선 제안을 만드는 CLI.</p>
-            <a href="https://github.com/linkcontent7-huisun/A2-3" class="card-link" target="_blank" rel="noopener">저장소 →</a>
+
+          <article class="look">
+            <p class="look-no">Look 03 · 팀</p>
+            <h3 class="look-title">고객 리뷰 감정 분석 대시보드</h3>
+            <dl class="look-meta">
+              <dt>문제</dt><dd>확인 필요</dd>
+              <dt>내 역할</dt><dd>확인 필요</dd>
+              <dt>결과</dt><dd>확인 필요</dd>
+              <dt>기술</dt><dd>#CLI</dd>
+            </dl>
+            <a href="https://github.com/linkcontent7-huisun/A2-3" class="look-link" target="_blank" rel="noopener">저장소 →</a>
           </article>
-          <article class="card">
-            <h4 class="card-title">성지순례 하루 코스 웹 서비스</h4>
-            <p class="card-role"><strong>내가 맡은 부분:</strong> 전체 (개인 작업)</p>
-            <p class="card-desc">가진 시간과 동행에 맞춰 성지순례 코스를 AI가 짜 주는 웹 서비스.</p>
-            <a href="https://github.com/linkcontent7-huisun/pilgrimage-web" class="card-link" target="_blank" rel="noopener">저장소 →</a>
+
+          <article class="look">
+            <p class="look-no">Look 04 · 개인</p>
+            <h3 class="look-title">성지순례 하루 코스 웹 서비스</h3>
+            <dl class="look-meta">
+              <dt>문제</dt><dd>가진 시간과 동행에 맞는 성지순례 코스 짜기</dd>
+              <dt>내 역할</dt><dd>전체 (개인 작업)</dd>
+              <dt>결과</dt><dd>확인 필요</dd>
+              <dt>기술</dt><dd>#HTML #JavaScript #Vercel #LLM_API</dd>
+            </dl>
+            <a href="https://github.com/linkcontent7-huisun/pilgrimage-web" class="look-link" target="_blank" rel="noopener">저장소 →</a>
           </article>
-          <article class="card">
-            <h4 class="card-title">관광 트렌드 시계열 분석</h4>
-            <p class="card-role"><strong>내가 맡은 부분:</strong> 전체 (개인 작업)</p>
-            <p class="card-desc">방한 외국인 관광객 데이터(2015~2026)를 분석하고 시각화한 프로젝트.</p>
-            <a href="https://github.com/linkcontent7-huisun/M1-1-tourism-trend" class="card-link" target="_blank" rel="noopener">저장소 →</a>
+
+          <article class="look">
+            <p class="look-no">Look 05 · 개인</p>
+            <h3 class="look-title">관광 트렌드 시계열 분석</h3>
+            <dl class="look-meta">
+              <dt>문제</dt><dd>방한 외국인 관광객의 흐름 읽기</dd>
+              <dt>내 역할</dt><dd>전체 (개인 작업)</dd>
+              <dt>결과</dt><dd>확인 필요</dd>
+              <dt>기술</dt><dd>#데이터분석</dd>
+            </dl>
+            <a href="https://github.com/linkcontent7-huisun/M1-1-tourism-trend" class="look-link" target="_blank" rel="noopener">저장소 →</a>
           </article>
         </div>
 
-        <h3 class="sub-title">GitHub 저장소 목록 (자동 불러오기)</h3>
+        <h3 class="sub-title">GitHub에서 불러온 저장소</h3>
         <p id="projects-status" class="status" role="status" aria-live="polite"></p>
-        <div id="projects-grid" class="grid"></div>
+        <div id="projects-grid" class="feed"></div>
       </div>
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="section section-alt reveal">
+    <section id="contact" class="post post-alt reveal">
       <div class="container contact-wrap">
-        <h2 class="section-title">Contact</h2>
+        <p class="kicker">Letter</p>
+        <h2 class="post-title">항해를 함께 할 분께</h2>
         <form id="contact-form" class="contact-form" novalidate>
           <div class="field">
             <label for="name">이름</label>
-            <input type="text" id="name" name="name" placeholder="이름을 입력하세요">
+            <input type="text" id="name" name="name" placeholder="이름">
             <span class="error" id="name-error"></span>
           </div>
           <div class="field">
@@ -137,10 +179,11 @@
           </div>
           <div class="field">
             <label for="message">메시지</label>
-            <textarea id="message" name="message" rows="5" placeholder="메시지를 입력하세요"></textarea>
+            <textarea id="message" name="message" rows="5" placeholder="메시지"></textarea>
             <span class="error" id="message-error"></span>
           </div>
-          <button type="submit" class="btn btn-primary">보내기</button>
+          <button type="submit" class="btn btn-solid">메일 작성하기</button>
+          <p class="hint">버튼을 누르면 내 메일 앱이 열립니다. 입력한 내용은 이 사이트 서버로 전송되지 않습니다.</p>
           <p id="form-success" class="success" role="status"></p>
         </form>
       </div>
@@ -149,10 +192,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; 2026 노희선</p>
-      <div class="social">
-        <a href="https://github.com/linkcontent7-huisun" target="_blank" rel="noopener">GitHub</a>
-      </div>
+      <p>&copy; 2026 노희선 · Mariner's Log</p>
+      <a href="https://github.com/linkcontent7-huisun" target="_blank" rel="noopener">GitHub</a>
     </div>
   </footer>
 

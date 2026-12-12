@@ -1,5 +1,6 @@
 // ===== 설정 =====
 const GITHUB_USER = 'linkcontent7-huisun';
+const CONTACT_EMAIL = 'YOUR_PUBLIC_EMAIL@example.com';  // 공개할 연락 메일로 바꿔야 함 (확인 필요)
 const SCROLL_NAV_THRESHOLD = 60;   // 이 값(px) 이상 스크롤하면 네비게이션 배경 변경 (README 명시)
 const SCROLL_TOP_THRESHOLD = 300;  // 이 값(px) 이상 스크롤하면 맨 위로 버튼 표시 (README 명시)
 const REVEAL_THRESHOLD = 0.2;      // Intersection Observer 임계값 (README 명시)
@@ -10,6 +11,7 @@ const hamburger = document.getElementById('hamburger');
 const navMenu = document.getElementById('nav-menu');
 const themeToggle = document.getElementById('theme-toggle');
 const scrollTopBtn = document.getElementById('scroll-top');
+const voyageFill = document.getElementById('voyage-fill');
 const projectsGrid = document.getElementById('projects-grid');
 const projectsStatus = document.getElementById('projects-status');
 const contactForm = document.getElementById('contact-form');
@@ -28,12 +30,10 @@ hamburger.addEventListener('click', () => {
 navLinks.forEach((link) => {
   link.addEventListener('click', (event) => {
     event.preventDefault();
-    const targetId = link.getAttribute('href');
-    const target = document.querySelector(targetId);
+    const target = document.querySelector(link.getAttribute('href'));
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    // 모바일 메뉴가 열려 있었다면 닫기
     navMenu.classList.remove('active');
     hamburger.classList.remove('active');
     hamburger.setAttribute('aria-expanded', 'false');
@@ -41,15 +41,14 @@ navLinks.forEach((link) => {
 });
 
 // ===== 3. 다크 모드 (로컬스토리지에 저장) =====
-const THEME_KEY = 'portfolio-theme';
+const THEME_KEY = 'mariners-log-theme';
 
 const applyTheme = (theme) => {
   document.documentElement.setAttribute('data-theme', theme);
-  themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+  themeToggle.textContent = theme === 'dark' ? 'Light' : 'Dark';
 };
 
-const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
-applyTheme(savedTheme);
+applyTheme(localStorage.getItem(THEME_KEY) || 'light');
 
 themeToggle.addEventListener('click', () => {
   const current = document.documentElement.getAttribute('data-theme');
@@ -58,16 +57,19 @@ themeToggle.addEventListener('click', () => {
   localStorage.setItem(THEME_KEY, next);
 });
 
-// ===== 4. 스크롤 이벤트: 네비게이션 배경 변경 + 맨 위로 버튼 =====
+// ===== 4. 스크롤: 항해 진행 바 + 네비 배경 + 맨 위로 버튼 =====
 const handleScroll = () => {
   const y = window.scrollY;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = maxScroll > 0 ? (y / maxScroll) * 100 : 0;
+
+  voyageFill.style.width = `${progress}%`;
   header.classList.toggle('scrolled', y >= SCROLL_NAV_THRESHOLD);
   scrollTopBtn.classList.toggle('show', y >= SCROLL_TOP_THRESHOLD);
 };
 window.addEventListener('scroll', handleScroll);
 handleScroll();
 
-// 맨 위로 버튼
 scrollTopBtn.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
@@ -78,7 +80,7 @@ const revealObserver = new IntersectionObserver(
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
-        observer.unobserve(entry.target);   // 한 번 나타나면 계속 보이게
+        observer.unobserve(entry.target);
       }
     });
   },
@@ -86,7 +88,7 @@ const revealObserver = new IntersectionObserver(
 );
 revealElements.forEach((el) => revealObserver.observe(el));
 
-// ===== 6. 폼 유효성 검사 =====
+// ===== 6. 폼 유효성 검사 + 메일 앱 열기 =====
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const fields = {
@@ -111,7 +113,6 @@ const showFieldError = (key, message) => {
   input.parentElement.classList.toggle('invalid', message !== '');
 };
 
-// 입력할 때마다 해당 칸의 에러를 갱신
 Object.keys(fields).forEach((key) => {
   fields[key].input.addEventListener('input', () => {
     showFieldError(key, validators[key](fields[key].input.value));
@@ -130,11 +131,19 @@ contactForm.addEventListener('submit', (event) => {
     showFieldError(key, message);
     if (message !== '') isValid = false;
   });
+  if (!isValid) return;
 
-  if (isValid) {
-    successMsg.textContent = '메시지가 준비되었습니다. 감사합니다!';   // 실제 전송은 보너스 과제
-    contactForm.reset();
-  }
+  const { name, email, message } = {
+    name: fields.name.input.value.trim(),
+    email: fields.email.input.value.trim(),
+    message: fields.message.input.value.trim(),
+  };
+  const subject = encodeURIComponent(`[포트폴리오] ${name}님의 메시지`);
+  const body = encodeURIComponent(`${message}\n\n보낸 사람: ${name} (${email})`);
+  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+
+  successMsg.textContent = '메일 앱을 열었습니다. 전송은 메일 앱에서 완료해 주세요.';
+  contactForm.reset();
 });
 
 // ===== 7. GitHub API 연동 (로딩 / 성공 / 에러 / 빈 상태) =====
@@ -157,14 +166,15 @@ const renderRepos = (repos) => {
     return;
   }
 
-  // map: 저장소 데이터 → HTML 카드 (템플릿 리터럴 + 구조분해 할당)
+  // map: 저장소 데이터 → 게시물 카드 (템플릿 리터럴 + 구조분해 할당)
   projectsGrid.innerHTML = ownRepos
     .map(({ name, html_url, description, language, stargazers_count }) => `
-      <article class="card">
-        <h4 class="card-title">${escapeHtml(name)}</h4>
-        <p class="card-meta">${escapeHtml(language || '언어 정보 없음')} · ⭐ ${stargazers_count}</p>
-        <p class="card-desc">${escapeHtml(description || '설명이 없습니다.')}</p>
-        <a href="${escapeHtml(html_url)}" class="card-link" target="_blank" rel="noopener">저장소 보기 →</a>
+      <article class="look">
+        <p class="look-no">GitHub</p>
+        <h3 class="look-title">${escapeHtml(name)}</h3>
+        <p class="card-meta">${escapeHtml(language || '언어 정보 없음')} · ★ ${stargazers_count}</p>
+        <p>${escapeHtml(description || '설명이 없습니다.')}</p>
+        <a href="${escapeHtml(html_url)}" class="look-link" target="_blank" rel="noopener">저장소 →</a>
       </article>
     `)
     .join('');
@@ -175,7 +185,6 @@ const renderRepos = (repos) => {
 const renderError = (message) => {
   projectsGrid.innerHTML = '';
   setStatus(`${escapeHtml(message)} <button type="button" class="retry-btn" id="retry-btn">다시 시도</button>`);
-  // 재시도 버튼은 방금 만든 요소이므로, 상태 영역에 생성된 뒤에 연결
   document.getElementById('retry-btn').addEventListener('click', loadProjects);
 };
 
