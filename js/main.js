@@ -1,6 +1,6 @@
 // ===== 설정 =====
 const GITHUB_USER = 'linkcontent7-huisun';
-const CONTACT_EMAIL = 'YOUR_PUBLIC_EMAIL@example.com';  // 공개할 연락 메일로 바꿔야 함 (확인 필요)
+const CONTACT_EMAIL = 'visitholykorea@gmail.com';  // 공개용 연락 메일
 const SCROLL_NAV_THRESHOLD = 60;   // 이 값(px) 이상 스크롤하면 네비게이션 배경 변경 (README 명시)
 const SCROLL_TOP_THRESHOLD = 300;  // 이 값(px) 이상 스크롤하면 맨 위로 버튼 표시 (README 명시)
 const REVEAL_THRESHOLD = 0.2;      // Intersection Observer 임계값 (README 명시)
