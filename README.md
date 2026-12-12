@@ -3,7 +3,7 @@
 비개발자에서 AI 앱 개발자로, 1년의 기록을 **세로 피드형 항해 일지**로 담은 포트폴리오입니다.
 외부 라이브러리 없이 **순수 HTML · CSS · JavaScript**로 만들었고, 글꼴만 Google Fonts를 씁니다.
 
-- **배포 주소:** (GitHub Pages 배포 후 입력, 미정)
+- **배포 주소:** https://linkcontent7-huisun.github.io/portfolio/
 - **기획서:** `docs/포트폴리오-기획/기획서_포트폴리오-v2.md` (허브 저장소)
 - **외부 API:** GitHub REST API (`/users/linkcontent7-huisun/repos`)
 
@@ -51,7 +51,7 @@ portfolio/
 - [ ] 팀 프로젝트 A2-2, A2-3의 "내 역할"과 프로젝트 결과 칸 채우기
 - [ ] 결과 칸(성지순례·관광 분석 등) 실제 수치·성과로 채우기
 - [ ] 색 대비 4.5:1 실제 계산
-- [ ] GitHub Pages 배포 및 배포 주소 기입
+- [x] GitHub Pages 배포 및 배포 주소 기입 (2026-12-12)
 - [ ] 데스크톱·모바일·다크 모드 스크린샷 추가
 - [ ] 실제 브라우저에서 전 기능 확인
 
