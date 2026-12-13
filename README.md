@@ -58,3 +58,33 @@ portfolio/
 ## 실행 방법
 
 VS Code에서 `index.html`을 열고 **Live Server**로 실행합니다.
+
+## 과제 명세 대조 (웹 기초 미션 "나를 소개하는 웹페이지")
+
+| 명세 항목 | 상태 | 근거 |
+|---|---|---|
+| Hero, About, Skills, Projects, Contact, Footer 포함 | ✅ | `index.html` 섹션 6개 |
+| 반응형 (768px / 1024px, 모바일 퍼스트) | ✅ | `css/style.css` 미디어 쿼리 (390px 프레임에서 확인) |
+| 햄버거 메뉴 `classList.toggle('active')` | ✅ | 390px 프레임에서 열기·닫기 확인 |
+| 부드러운 스크롤, 맨 위로 버튼(300px), 네비 배경(60px) | ✅ | 브라우저 확인 |
+| 다크 모드 + 로컬스토리지 유지 | ✅ | 새로고침 후 유지 확인 |
+| Intersection Observer 임계값 0.2 | ✅ | `js/main.js` |
+| 폼 검사 (필수·이메일), 입력칸 근처 오류, `aria-describedby` 연결 | ✅ | 빈 칸·잘못된 이메일 확인 |
+| `event.preventDefault()`, submit 처리 | ✅ | `js/main.js` |
+| GitHub API `fetch` + `async/await` + `try/catch` | ✅ | 실제 호출 확인 |
+| 로딩 / 성공 / 에러(403 포함, 재시도) / 빈 상태 | ✅ | 403·빈 응답 시뮬레이션, 재시도 확인 |
+| `map` / `filter` / `forEach`, 구조분해, 템플릿 리터럴 | ✅ | `renderRepos`, `renderStats` |
+| Grid `auto-fit` + `minmax` (Projects 카드) | ✅ | `.feed` |
+| Flexbox 네비게이션 (로고 왼쪽, 메뉴 오른쪽) | ✅ | `.navbar` |
+| 시맨틱 태그 (`header` `nav` `main` `section` `article` `footer`) | ✅ | `index.html` |
+| 모든 이미지 `alt`, 폼 `label` for-id 연결 | ✅ | 프로필 사진 `alt` (사진은 준비 중) |
+| `var` 금지, `onclick` 금지, 인라인 `style` 금지 | ✅ | 검색 0건 (`progress`로 막대 구현) |
+| 외부 라이브러리 없음 (Google Fonts만 사용) | ✅ | 명세 허용 범위 |
+| GitHub Pages 배포 | ✅ | https://linkcontent7-huisun.github.io/portfolio/ |
+| README: 설명, 기술, 배포 URL, 스크린샷 | ⏳ | 스크린샷(데스크톱·모바일·다크) 아직 없음 |
+| VS Code + Live Server 환경 | ⏳ | 사용자 환경에서 확인 필요 |
+| 보너스: 언어별 필터, 타이핑 효과, 실제 전송, 시스템 다크 모드 | — | 선택 과제, 아직 안 함 |
+
+**알려진 한계**
+- GitHub API는 한 번에 저장소 100개까지만 가져옵니다. 현재 저장소는 그보다 적어서 문제없습니다.
+- 인증 없이 호출하므로 시간당 60회 제한이 있습니다. 제한에 걸리면 403 안내가 나옵니다.

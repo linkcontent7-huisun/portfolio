@@ -63,7 +63,7 @@ const handleScroll = () => {
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
   const progress = maxScroll > 0 ? (y / maxScroll) * 100 : 0;
 
-  voyageFill.style.width = `${progress}%`;
+  voyageFill.value = progress;   // progress 요소: 인라인 스타일 없이 값만 바꿈
   header.classList.toggle('scrolled', y >= SCROLL_NAV_THRESHOLD);
   scrollTopBtn.classList.toggle('show', y >= SCROLL_TOP_THRESHOLD);
 };
@@ -111,6 +111,7 @@ const showFieldError = (key, message) => {
   const { input, error } = fields[key];
   error.textContent = message;
   input.parentElement.classList.toggle('invalid', message !== '');
+  input.setAttribute('aria-invalid', message !== '' ? 'true' : 'false');
 };
 
 Object.keys(fields).forEach((key) => {
@@ -228,6 +229,19 @@ const animateCount = (el, target, duration = 1400) => {
   requestAnimationFrame(step);
 };
 
+// progress 요소의 value를 시간에 따라 바꿔 막대를 차오르게 함 (인라인 스타일 없음)
+const animateValue = (el, target, duration, delay = 0) => {
+  setTimeout(() => {
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min((now - start) / duration, 1);
+      el.value = target * (1 - Math.pow(1 - t, 3));
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, delay);
+};
+
 const playStats = () => {
   if (statsRevealed) return;
   statsRevealed = true;
@@ -235,8 +249,7 @@ const playStats = () => {
   animateCount(countEls.stars, statsTarget.stars);
   animateCount(countEls.langs, statsTarget.langs);
   document.querySelectorAll('.lang-fill').forEach((bar, i) => {
-    bar.style.transitionDelay = `${i * 0.08}s`;
-    bar.classList.add('grow');   // CSS에서 너비가 0에서 목표값까지 늘어남 (목표값은 data 속성)
+    animateValue(bar, Number(bar.dataset.pct), 1200, i * 80);   // 막대가 0에서 목표값까지 차오름
   });
 };
 
@@ -258,7 +271,7 @@ const renderStats = (repos) => {
   langBars.innerHTML = bars.map(({ lang, pct }, i) => `
     <li class="lang-row">
       <span class="lang-name">${escapeHtml(lang)}</span>
-      <span class="lang-track"><span class="lang-fill" data-pct="${pct}" style="--pct:${pct}%; --i:${i}"></span></span>
+      <progress class="lang-fill" max="100" value="0" data-pct="${pct}"></progress>
       <span class="lang-pct">${pct}%</span>
     </li>`).join('');
 
