@@ -180,6 +180,7 @@ const renderRepos = (repos) => {
     .join('');
 
   setStatus('');
+  renderStats(ownRepos);
 };
 
 const renderError = (message) => {
@@ -208,5 +209,66 @@ async function loadProjects() {
     renderError(error.message);
   }
 }
+
+// ===== 8. 항해 수치 (GitHub 실제 값) — 카운터 + 막대 애니메이션 =====
+const statsCard = document.getElementById('stats-card');
+const langBars = document.getElementById('lang-bars');
+const countEls = { repos: document.getElementById('stat-repos'), stars: document.getElementById('stat-stars'), langs: document.getElementById('stat-langs') };
+let statsRevealed = false;
+let statsTarget = { repos: 0, stars: 0, langs: 0, bars: [] };
+
+const animateCount = (el, target, duration = 1400) => {
+  const start = performance.now();
+  const step = (now) => {
+    const t = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 3);            // 처음 빠르고 끝에서 느려지는 움직임
+    el.textContent = Math.round(target * eased).toLocaleString('ko-KR');
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+};
+
+const playStats = () => {
+  if (statsRevealed) return;
+  statsRevealed = true;
+  animateCount(countEls.repos, statsTarget.repos);
+  animateCount(countEls.stars, statsTarget.stars);
+  animateCount(countEls.langs, statsTarget.langs);
+  document.querySelectorAll('.lang-fill').forEach((bar, i) => {
+    bar.style.transitionDelay = `${i * 0.08}s`;
+    bar.classList.add('grow');   // CSS에서 너비가 0에서 목표값까지 늘어남 (목표값은 data 속성)
+  });
+};
+
+const renderStats = (repos) => {
+  const repoCount = repos.length;
+  const starSum = repos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0);
+
+  // reduce: 언어별 저장소 개수 세기
+  const byLang = repos.reduce((acc, { language }) => {
+    const key = language || '기타';
+    acc[key] = (acc[key] || 0) + 1;
+    return acc;
+  }, {});
+  const entries = Object.entries(byLang).sort((a, b) => b[1] - a[1]);
+  const bars = entries.map(([lang, n]) => ({ lang, pct: Math.round((n / repoCount) * 100) }));
+
+  statsTarget = { repos: repoCount, stars: starSum, langs: entries.length, bars };
+
+  langBars.innerHTML = bars.map(({ lang, pct }, i) => `
+    <li class="lang-row">
+      <span class="lang-name">${escapeHtml(lang)}</span>
+      <span class="lang-track"><span class="lang-fill" data-pct="${pct}" style="--pct:${pct}%; --i:${i}"></span></span>
+      <span class="lang-pct">${pct}%</span>
+    </li>`).join('');
+
+  // 카드가 화면에 들어오면 한 번만 재생
+  if (statsCard) {
+    const obs = new IntersectionObserver((entries2, o) => {
+      if (entries2[0].isIntersecting) { playStats(); o.disconnect(); }
+    }, { threshold: REVEAL_THRESHOLD });
+    obs.observe(statsCard);
+  }
+};
 
 loadProjects();

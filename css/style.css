@@ -439,3 +439,59 @@ ul { list-style: none; }
   .sun, .layer, .label { animation: none; }
   .label { opacity: 1; }
 }
+
+/* ===== v4: 항해 수치 카드 (GitHub 실제 값, 움직이는 숫자와 막대) ===== */
+.stats-card {
+  background: var(--color-primary);
+  color: var(--color-bg);
+  padding: 40px 36px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  text-align: center;
+  margin-bottom: 36px;
+}
+.count {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.stat-label { font-size: 0.85rem; opacity: 0.75; letter-spacing: 0.04em; }
+.stats-sub { font-family: var(--font-serif); font-weight: 500; font-size: 1.3rem; margin-bottom: 16px; color: var(--color-bg); }
+.lang-bars { display: flex; flex-direction: column; gap: 12px; }
+.lang-row { display: grid; grid-template-columns: 110px 1fr 52px; align-items: center; gap: 12px; font-size: 0.9rem; }
+.lang-track { position: relative; height: 8px; background: rgba(255, 255, 255, 0.14); border-radius: 999px; overflow: hidden; }
+.lang-fill {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 0;
+  background: var(--color-accent);
+  border-radius: 999px;
+  transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lang-fill.grow { width: var(--pct); }
+.lang-pct { text-align: right; opacity: 0.85; font-variant-numeric: tabular-nums; }
+.lang-empty { opacity: 0.7; }
+.stats-note { margin-top: 20px; font-size: 0.8rem; opacity: 0.6; }
+
+/* 다크 모드에서는 카드가 바탕보다 한 톤 밝게 보이도록 */
+[data-theme="dark"] .stats-card { background: #1d1d21; color: var(--color-text); border: 1px solid var(--color-line); }
+[data-theme="dark"] .stats-sub { color: var(--color-text); }
+[data-theme="dark"] .count { color: var(--color-accent); }
+[data-theme="dark"] .lang-track { background: rgba(255, 255, 255, 0.1); }
+
+@media (max-width: 600px) {
+  .stat-row { grid-template-columns: 1fr; gap: 24px; }
+  .stats-card { padding: 28px 20px; }
+  .lang-row { grid-template-columns: 90px 1fr 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lang-fill { transition: none; }
+}
