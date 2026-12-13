@@ -37,7 +37,7 @@
 
   <main>
     <!-- Cover -->
-    <section id="cover" class="post cover reveal">
+    <section id="cover" class="post cover cover-center reveal">
       <div class="container">
         <p class="kicker">Log No.01 · 2026</p>
         <h1 class="cover-title">Mariner's<br><em>Log</em></h1>
@@ -70,19 +70,42 @@
       <div class="container">
         <p class="kicker">Materials</p>
         <h2 class="post-title">쓰는 재료</h2>
-        <ul class="tag-list">
-          <li class="tag">#Python</li>
-          <li class="tag">#Git</li>
-          <li class="tag">#Terminal</li>
-          <li class="tag">#Docker</li>
-          <li class="tag">#HTML</li>
-          <li class="tag">#CSS</li>
-          <li class="tag">#JavaScript</li>
-          <li class="tag">#LLM_API</li>
-          <li class="tag">#LangGraph</li>
-          <li class="tag">#Vercel</li>
-          <li class="tag">#데이터분석</li>
-        </ul>
+
+        <!-- 기술 스택 그림: 세 겹의 언덕이 천천히 흐르고, 태그가 차례로 떠오름 -->
+        <figure class="stack-art">
+          <svg viewBox="0 0 800 420" role="img" aria-labelledby="stack-title" class="stack-svg">
+            <title id="stack-title">기술 스택을 세 겹의 언덕에 나눠 적은 그림</title>
+            <circle class="sun" cx="620" cy="120" r="46"/>
+
+            <g class="layer layer-far">
+              <path class="hill hill-far" d="M0 230 C120 170 240 200 360 165 S600 150 800 195 L800 420 L0 420 Z"/>
+              <text class="label" x="110" y="214" data-i="1">#Python</text>
+              <text class="label" x="290" y="184" data-i="2">#Git</text>
+              <text class="label" x="520" y="170" data-i="3">#Terminal</text>
+            </g>
+
+            <g class="layer layer-mid">
+              <path class="hill hill-mid" d="M0 290 C150 230 280 280 420 245 S660 230 800 270 L800 420 L0 420 Z"/>
+              <text class="label" x="110" y="276" data-i="4">#Docker</text>
+              <text class="label" x="250" y="262" data-i="5">#HTML</text>
+              <text class="label" x="390" y="252" data-i="6">#CSS</text>
+              <text class="label" x="580" y="244" data-i="7">#JavaScript</text>
+            </g>
+
+            <g class="layer layer-near">
+              <path class="hill hill-near" d="M0 340 C180 300 300 350 460 325 S700 310 800 340 L800 420 L0 420 Z"/>
+              <text class="label" x="120" y="350" data-i="8">#LLM_API</text>
+              <text class="label" x="300" y="338" data-i="9">#LangGraph</text>
+              <text class="label" x="470" y="332" data-i="10">#Vercel</text>
+              <text class="label" x="620" y="326" data-i="11">#데이터분석</text>
+            </g>
+          </svg>
+          <!-- 화면 낭독기와 검색을 위한 같은 내용의 목록 -->
+          <ul class="sr-only">
+            <li>#Python</li><li>#Git</li><li>#Terminal</li><li>#Docker</li><li>#HTML</li><li>#CSS</li>
+            <li>#JavaScript</li><li>#LLM_API</li><li>#LangGraph</li><li>#Vercel</li><li>#데이터분석</li>
+          </ul>
+        </figure>
       </div>
     </section>
 

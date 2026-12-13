@@ -366,3 +366,76 @@ ul { list-style: none; }
   .cover-title { font-size: 8rem; }
   .feed { grid-template-columns: 1fr 1fr; gap: 40px; }
 }
+
+/* ===== v3: 가운데 정렬 Cover ===== */
+.cover-center .container { text-align: center; }
+.cover-center .cover-cta { justify-content: center; }
+.cover-center .cover-title { margin-left: auto; margin-right: auto; }
+
+/* ===== v3: 기술 스택 그림 (움직이는 언덕) ===== */
+:root {
+  --hill-far: #e4e0d6;
+  --hill-mid: #cfc4ae;
+  --hill-near: #1f2a44;
+  --sun: #c9b79c;
+  --label-near: #f3f1ec;
+}
+[data-theme="dark"] {
+  --hill-far: #25252a;
+  --hill-mid: #33312c;
+  --hill-near: #0d0f18;
+  --sun: #c9b79c;
+  --label-near: #ece9e2;
+}
+.stack-art { margin: 0; }
+.stack-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--color-line);
+  background: var(--color-bg);
+  overflow: hidden;
+}
+.sun { fill: var(--sun); animation: rise 9s ease-in-out infinite alternate; }
+.hill-far { fill: var(--hill-far); }
+.hill-mid { fill: var(--hill-mid); }
+.hill-near { fill: var(--hill-near); }
+.layer { animation: drift 16s ease-in-out infinite alternate; }
+.layer-far { animation-duration: 22s; }
+.layer-mid { animation-duration: 18s; }
+.layer-near { animation-duration: 14s; }
+.label {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 500;
+  fill: var(--color-text);
+  opacity: 0;
+  animation: fade-tag 7s ease-in-out infinite;
+  animation-delay: calc(var(--d, 0) * 0.45s);
+}
+.layer-near .label { fill: var(--label-near); }
+[data-i="1"] { --d: 1; } [data-i="2"] { --d: 2; } [data-i="3"] { --d: 3; }
+[data-i="4"] { --d: 4; } [data-i="5"] { --d: 5; } [data-i="6"] { --d: 6; } [data-i="7"] { --d: 7; }
+[data-i="8"] { --d: 8; } [data-i="9"] { --d: 9; } [data-i="10"] { --d: 10; } [data-i="11"] { --d: 11; }
+
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-22px); } }
+@keyframes rise { from { transform: translateY(12px); } to { transform: translateY(-6px); } }
+@keyframes fade-tag {
+  0% { opacity: 0; }
+  12%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* 움직임을 줄이기로 설정한 사용자에게는 정지 화면 */
+@media (prefers-reduced-motion: reduce) {
+  .sun, .layer, .label { animation: none; }
+  .label { opacity: 1; }
+}
