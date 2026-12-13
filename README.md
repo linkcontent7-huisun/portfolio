@@ -40,13 +40,13 @@ portfolio/
 ├── index.html                  메인 페이지 (시맨틱 구조)
 ├── css/style.css               팔레트·다크 모드·반응형
 ├── js/main.js                  인터랙션, 폼 검사, GitHub API 연동
-├── images/profile-placeholder.svg   프로필 사진 자리 (사진으로 교체 예정)
+├── images/profile.jpg               프로필 사진 (4:5로 잘라 사용)
 └── README.md
 ```
 
 ## 확인 필요 / 남은 일
 
-- [ ] 프로필 사진 교체 (`images/profile-placeholder.svg` → 사진)
+- [x] 프로필 사진 교체 (`images/profile.jpg`)
 - [ ] `js/main.js`의 `CONTACT_EMAIL`을 공개해도 되는 연락 메일로 교체
 - [ ] 팀 프로젝트 A2-2, A2-3의 "내 역할"과 프로젝트 결과 칸 채우기
 - [ ] 결과 칸(성지순례·관광 분석 등) 실제 수치·성과로 채우기
