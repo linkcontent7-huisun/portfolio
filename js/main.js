@@ -57,7 +57,7 @@ themeToggle.addEventListener('click', () => {
   localStorage.setItem(THEME_KEY, next);
 });
 
-// ===== 4. 스크롤: 항해 진행 바 + 네비 배경 + 맨 위로 버튼 =====
+// ===== 4. 스크롤: 진행 바 + 네비 배경 + 맨 위로 버튼 =====
 const handleScroll = () => {
   const y = window.scrollY;
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -211,7 +211,7 @@ async function loadProjects() {
   }
 }
 
-// ===== 8. 항해 수치 (GitHub 실제 값) — 카운터 + 막대 애니메이션 =====
+// ===== 8. 숫자로 보기 (GitHub 실제 값) — 카운터 + 막대 애니메이션 =====
 const statsCard = document.getElementById('stats-card');
 const langBars = document.getElementById('lang-bars');
 const countEls = { repos: document.getElementById('stat-repos'), stars: document.getElementById('stat-stars'), langs: document.getElementById('stat-langs') };
