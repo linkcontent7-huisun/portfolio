@@ -613,3 +613,50 @@ ul { list-style: none; }
     #hero::before { animation: spot-drift linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
   }
 }
+
+/* ===== 최적화: 스크롤 줄이기 (여백 축소 + 카드 한 줄 4~5개) ===== */
+.post { padding: 44px 0; }
+.cover { min-height: min(68vh, 560px); padding: 32px 0; }
+.cover-sub { margin-bottom: 24px; }
+.post-title { margin-bottom: 16px; }
+.sub-title { margin: 28px 0 10px; }
+.note, .hint { margin-bottom: 14px; }
+.post-grid { gap: 24px; }
+.service-grid { gap: 24px; }
+.stack-art { max-width: 640px; margin-left: auto; margin-right: auto; }
+.stats-card { padding: 24px 22px; }
+.stat-row { margin-bottom: 20px; }
+.count { font-size: 2.2rem; }
+.stats-note { margin-top: 12px; }
+
+#projects .container { width: min(1240px, 94%); }
+.feed { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+.feed .group-title { margin: 8px 0 -4px; font-size: 1.1rem; padding-bottom: 4px; }
+.look { padding: 14px 16px; }
+.look-no { font-size: 0.78rem; margin-bottom: 4px; }
+.look-title { font-size: 1.05rem; line-height: 1.3; margin-bottom: 8px; overflow-wrap: anywhere; }
+.look-meta { grid-template-columns: 44px 1fr; gap: 4px 8px; font-size: 0.78rem; line-height: 1.45; margin-bottom: 10px; }
+.card-meta { font-size: 0.75rem; margin-bottom: 4px; }
+.look p { font-size: 0.8rem; line-height: 1.5; }
+.card-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+.look-link { font-size: 0.8rem; }
+@media (min-width: 768px) {
+  .look-meta { grid-template-columns: 44px 1fr; }
+  .post-title { font-size: 2.2rem; }
+}
+@media (min-width: 1024px) {
+  .post-title { font-size: 2.3rem; }
+  .feed { gap: 14px; }
+}
+@media (max-width: 480px) {
+  .feed { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .look { padding: 12px; }
+}
+
+.status { min-height: 0; margin-bottom: 8px; }

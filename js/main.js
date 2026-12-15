@@ -171,7 +171,7 @@ const repoCard = ({ name, html_url, description, language, stargazers_count }, k
     <p class="look-no">${escapeHtml(key)}</p>
     <h3 class="look-title">${escapeHtml(name)}</h3>
     <p class="card-meta">${escapeHtml(language || '언어 정보 없음')} · ★ ${stargazers_count}</p>
-    <p>${escapeHtml(description || '설명이 없습니다.')}</p>
+    <p class="card-desc">${escapeHtml(description || "설명이 없습니다.")}</p>
     <a href="${escapeHtml(html_url)}" class="look-link" target="_blank" rel="noopener">저장소 →</a>
   </article>
 `;
