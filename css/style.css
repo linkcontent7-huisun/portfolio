@@ -262,6 +262,15 @@ ul { list-style: none; }
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));   /* 명세: Grid auto-fit + minmax */
   gap: 32px;
 }
+.feed .group-title {
+  grid-column: 1 / -1;
+  margin: 12px 0 -8px;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--color-accent);
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: 6px;
+}
 .look {
   padding: 28px;
   border: 1px solid var(--color-line);
@@ -386,6 +395,45 @@ ul { list-style: none; }
   .post-title { font-size: 2.8rem; }
   .cover-title { font-size: 8rem; }
   .feed { gap: 40px; }
+}
+
+/* ===== 대표 서비스 (비지트홀리코리아) ===== */
+.service-grid { display: grid; gap: 36px; align-items: center; }
+.browser {
+  display: block;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--color-bg);
+  box-shadow: 0 18px 40px rgba(20, 33, 61, 0.22);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.browser:hover { transform: translateY(-4px); box-shadow: 0 24px 48px rgba(20, 33, 61, 0.3); }
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-bg-alt);
+}
+.browser-bar span { width: 10px; height: 10px; border-radius: 50%; background: var(--color-muted); opacity: 0.5; }
+.browser-bar em { margin-left: 10px; font-style: normal; font-size: 0.78rem; color: var(--color-muted); }
+.browser img { display: block; width: 100%; height: auto; }
+.service-lead { font-size: 1.1rem; margin-bottom: 20px; }
+.service-lead strong { color: var(--color-accent); }
+.service-stats { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 26px; padding: 0; }
+.service-stats li {
+  flex: 1 1 100px;
+  padding: 14px 14px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+.service-stats strong { display: block; font-family: var(--font-serif); font-size: 1.7rem; line-height: 1.15; white-space: nowrap; color: var(--color-accent); }
+.service-stats span { display: block; font-size: 0.82rem; line-height: 1.4; color: var(--color-muted); word-break: keep-all; }
+@media (min-width: 768px) {
+  .service-grid { grid-template-columns: 1.1fr 1fr; gap: 48px; }
 }
 
 /* ===== v3: 가운데 정렬 Cover ===== */

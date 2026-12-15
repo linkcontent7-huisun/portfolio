@@ -157,6 +157,25 @@ const setStatus = (html) => {
   projectsStatus.innerHTML = html;
 };
 
+// 과정 코드 뽑기: 이름(codyssey_A1-1, A2-1-5teamPJ …) → 없으면 설명의 "(코디세이 M1-2)"에서
+const getCode = ({ name, description }) => {
+  const match = name.match(/(?<![A-Za-z])([ABEM])(\d)-(\d)/) || (description || '').match(/코디세이 ([ABEM])(\d)-(\d)/);
+  return match ? { letter: match[1], key: `${match[1]}${match[2]}-${match[3]}` } : { letter: '기타', key: name };
+};
+
+const GROUP_ORDER = ['A', 'B', 'M', 'E', '기타'];
+const groupTitle = (letter) => (letter === '기타' ? '그 밖의 저장소' : `${letter} 프로젝트`);
+
+const repoCard = ({ name, html_url, description, language, stargazers_count }, key) => `
+  <article class="look">
+    <p class="look-no">${escapeHtml(key)}</p>
+    <h3 class="look-title">${escapeHtml(name)}</h3>
+    <p class="card-meta">${escapeHtml(language || '언어 정보 없음')} · ★ ${stargazers_count}</p>
+    <p>${escapeHtml(description || '설명이 없습니다.')}</p>
+    <a href="${escapeHtml(html_url)}" class="look-link" target="_blank" rel="noopener">저장소 →</a>
+  </article>
+`;
+
 const renderRepos = (repos) => {
   // filter: 포크한 저장소는 제외
   const ownRepos = repos.filter((repo) => !repo.fork);
@@ -167,17 +186,22 @@ const renderRepos = (repos) => {
     return;
   }
 
-  // map: 저장소 데이터 → 게시물 카드 (템플릿 리터럴 + 구조분해 할당)
-  projectsGrid.innerHTML = ownRepos
-    .map(({ name, html_url, description, language, stargazers_count }) => `
-      <article class="look">
-        <p class="look-no">GitHub</p>
-        <h3 class="look-title">${escapeHtml(name)}</h3>
-        <p class="card-meta">${escapeHtml(language || '언어 정보 없음')} · ★ ${stargazers_count}</p>
-        <p>${escapeHtml(description || '설명이 없습니다.')}</p>
-        <a href="${escapeHtml(html_url)}" class="look-link" target="_blank" rel="noopener">저장소 →</a>
-      </article>
-    `)
+  // 코드(A·B·M·E)별로 묶고, 묶음 안에서는 코드 순서로 정렬
+  const groups = ownRepos.reduce((acc, repo) => {
+    const { letter, key } = getCode(repo);
+    (acc[letter] = acc[letter] || []).push({ repo, key });
+    return acc;
+  }, {});
+
+  projectsGrid.innerHTML = GROUP_ORDER
+    .filter((letter) => groups[letter])
+    .map((letter) => {
+      const cards = groups[letter]
+        .sort((a, b) => a.key.localeCompare(b.key, 'en', { numeric: true }))
+        .map(({ repo, key }) => repoCard(repo, letter === '기타' ? 'GitHub' : key))
+        .join('');
+      return `<h4 class="group-title">${groupTitle(letter)}</h4>${cards}`;
+    })
     .join('');
 
   setStatus('');
