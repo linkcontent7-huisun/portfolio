@@ -111,7 +111,10 @@ ul { list-style: none; }
 .btn-line { background: transparent; color: var(--color-text); }
 .btn-line:hover { background: var(--color-line); color: var(--color-bg); }
 
-/* ===== 헤더·네비게이션 (모바일 퍼스트) ===== */
+/* ===== 헤더·네비게이션 (모바일 퍼스트) =====
+   모바일 퍼스트: 기본 스타일은 가장 좁은 화면 기준으로 쓰고, min-width 미디어쿼리(768px, 1024px)로 점진적으로 확장한다.
+   이유: 작은 화면이 제약이 가장 커서 우선순위가 분명해지고, 큰 화면용 규칙을 덮어쓰지 않아 CSS가 짧아진다.
+   배치: 한 줄 나눔(로고 왼쪽·메뉴 오른쪽)은 Flexbox, 카드 격자는 Grid(auto-fill + minmax). */
 .site-header {
   position: fixed;
   top: 3px; left: 0; right: 0;

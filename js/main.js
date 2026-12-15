@@ -4,6 +4,7 @@ const CONTACT_EMAIL = 'visitholykorea@gmail.com';  // 공개용 연락 메일
 const SCROLL_NAV_THRESHOLD = 60;   // 이 값(px) 이상 스크롤하면 네비게이션 배경 변경 (README 명시)
 const SCROLL_TOP_THRESHOLD = 300;  // 이 값(px) 이상 스크롤하면 맨 위로 버튼 표시 (README 명시)
 const REVEAL_THRESHOLD = 0.2;      // Intersection Observer 임계값 (README 명시)
+const THEME_KEY = 'mariners-log-theme';
 
 // ===== DOM 선택 =====
 const header = document.getElementById('site-header');
@@ -18,12 +19,39 @@ const contactForm = document.getElementById('contact-form');
 const revealElements = document.querySelectorAll('.reveal');
 const navLinks = document.querySelectorAll('.nav-link');
 
-// ===== 1. 햄버거 메뉴 토글 =====
+// ===== 0. 상태(STATE): 화면에 보이는 값은 모두 이 객체 한 곳에서 관리 =====
+// 흐름: 이벤트 → setState(patch)로 상태 변경 → 바뀐 항목의 render 함수만 DOM 갱신
+// 이벤트 핸들러는 DOM을 직접 고치지 않고 상태만 바꾼다. 그래서 "지금 화면이 왜 이런지"를 state 하나로 설명할 수 있다.
+const state = {
+  menuOpen: false,                                              // 햄버거 메뉴 열림 여부
+  theme: localStorage.getItem(THEME_KEY) || 'light',            // 'light' | 'dark' (저장된 값으로 복원)
+  projects: { status: 'loading', repos: [], message: '' },      // 'loading' | 'success' | 'empty' | 'error'
+  form: { errors: { name: '', email: '', message: '' }, success: '' },
+};
+
+function renderMenu() {
+  navMenu.classList.toggle('active', state.menuOpen);
+  hamburger.classList.toggle('active', state.menuOpen);
+  hamburger.setAttribute('aria-expanded', String(state.menuOpen));
+  hamburger.setAttribute('aria-label', state.menuOpen ? '메뉴 닫기' : '메뉴 열기');
+}
+
+function renderTheme() {
+  document.documentElement.setAttribute('data-theme', state.theme);   // CSS 변수 세트가 통째로 바뀜
+  themeToggle.textContent = state.theme === 'dark' ? 'Light' : 'Dark';
+}
+
+const renderers = { menuOpen: renderMenu, theme: renderTheme, projects: renderProjects, form: renderForm };
+
+const setState = (patch) => {
+  Object.assign(state, patch);                                   // 1) 상태 변경
+  Object.keys(patch).forEach((key) => renderers[key]());         // 2) 바뀐 항목만 화면 갱신
+};
+
+// ===== 1. 햄버거 메뉴 토글 (상태: menuOpen) =====
+// addEventListener를 쓰는 이유: HTML(구조)과 JS(동작)를 분리하고, 한 요소에 여러 핸들러를 붙일 수 있으며 onclick 속성보다 유지보수가 쉽다.
 hamburger.addEventListener('click', () => {
-  const isOpen = navMenu.classList.toggle('active');
-  hamburger.classList.toggle('active', isOpen);
-  hamburger.setAttribute('aria-expanded', String(isOpen));
-  hamburger.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기');
+  setState({ menuOpen: !state.menuOpen });
 });
 
 // ===== 2. 부드러운 스크롤 (메뉴 클릭 시 해당 섹션으로 이동) =====
@@ -34,26 +62,15 @@ navLinks.forEach((link) => {
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    navMenu.classList.remove('active');
-    hamburger.classList.remove('active');
-    hamburger.setAttribute('aria-expanded', 'false');
+    setState({ menuOpen: false });
   });
 });
 
-// ===== 3. 다크 모드 (로컬스토리지에 저장) =====
-const THEME_KEY = 'mariners-log-theme';
-
-const applyTheme = (theme) => {
-  document.documentElement.setAttribute('data-theme', theme);
-  themeToggle.textContent = theme === 'dark' ? 'Light' : 'Dark';
-};
-
-applyTheme(localStorage.getItem(THEME_KEY) || 'light');
-
+// ===== 3. 다크 모드 (상태: theme, 로컬스토리지에 저장) =====
+// 클릭 시: 상태 변경 → 화면 갱신 → 저장 / 새로고침 시: state.theme가 저장된 값으로 시작
 themeToggle.addEventListener('click', () => {
-  const current = document.documentElement.getAttribute('data-theme');
-  const next = current === 'dark' ? 'light' : 'dark';
-  applyTheme(next);
+  const next = state.theme === 'dark' ? 'light' : 'dark';
+  setState({ theme: next });
   localStorage.setItem(THEME_KEY, next);
 });
 
@@ -107,32 +124,35 @@ const validators = {
   message: (value) => (value.trim() === '' ? '메시지를 입력해 주세요.' : ''),
 };
 
-const showFieldError = (key, message) => {
-  const { input, error } = fields[key];
-  error.textContent = message;
-  input.parentElement.classList.toggle('invalid', message !== '');
-  input.setAttribute('aria-invalid', message !== '' ? 'true' : 'false');
-};
+// 상태(state.form)가 바뀌면 입력칸 근처 오류 메시지와 성공 메시지를 한꺼번에 다시 그린다
+function renderForm() {
+  Object.keys(fields).forEach((key) => {
+    const { input, error } = fields[key];
+    const message = state.form.errors[key];
+    error.textContent = message;
+    input.parentElement.classList.toggle('invalid', message !== '');
+    input.setAttribute('aria-invalid', message !== '' ? 'true' : 'false');
+  });
+  document.getElementById('form-success').textContent = state.form.success;
+}
 
+// 입력 중(input 이벤트): 그 칸의 오류만 실시간으로 갱신 → 고치는 즉시 오류가 사라진다
 Object.keys(fields).forEach((key) => {
   fields[key].input.addEventListener('input', () => {
-    showFieldError(key, validators[key](fields[key].input.value));
+    const message = validators[key](fields[key].input.value);
+    setState({ form: { errors: { ...state.form.errors, [key]: message }, success: '' } });
   });
 });
 
+// 제출(submit 이벤트): 세 칸 전체를 한 번에 검증 → 하나라도 틀리면 전송하지 않음
 contactForm.addEventListener('submit', (event) => {
   event.preventDefault();   // 기본 제출 동작 막기
 
-  const successMsg = document.getElementById('form-success');
-  successMsg.textContent = '';
-
-  let isValid = true;
-  Object.keys(fields).forEach((key) => {
-    const message = validators[key](fields[key].input.value);
-    showFieldError(key, message);
-    if (message !== '') isValid = false;
-  });
-  if (!isValid) return;
+  const errors = Object.fromEntries(
+    Object.keys(fields).map((key) => [key, validators[key](fields[key].input.value)])
+  );
+  setState({ form: { errors, success: '' } });
+  if (Object.values(errors).some((message) => message !== '')) return;
 
   const { name, email, message } = {
     name: fields.name.input.value.trim(),
@@ -143,7 +163,7 @@ contactForm.addEventListener('submit', (event) => {
   const body = encodeURIComponent(`${message}\n\n보낸 사람: ${name} (${email})`);
   window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
 
-  successMsg.textContent = '메일 앱을 열었습니다. 전송은 메일 앱에서 완료해 주세요.';
+  setState({ form: { errors: { name: '', email: '', message: '' }, success: '메일 앱을 열었습니다. 전송은 메일 앱에서 완료해 주세요.' } });
   contactForm.reset();
 });
 
@@ -176,16 +196,8 @@ const repoCard = ({ name, html_url, description, language, stargazers_count }, k
   </article>
 `;
 
-const renderRepos = (repos) => {
-  // filter: 포크한 저장소는 제외
-  const ownRepos = repos.filter((repo) => !repo.fork);
-
-  if (ownRepos.length === 0) {
-    projectsGrid.innerHTML = '';
-    setStatus('표시할 프로젝트가 없습니다.');
-    return;
-  }
-
+// 성공 상태: 저장소(내 것만, 비어 있지 않음)를 코드별로 묶어 카드로 그린다
+const renderRepos = (ownRepos) => {
   // 코드(A·B·M·E)별로 묶고, 묶음 안에서는 코드 순서로 정렬
   const groups = ownRepos.reduce((acc, repo) => {
     const { letter, key } = getCode(repo);
@@ -208,15 +220,30 @@ const renderRepos = (repos) => {
   renderStats(ownRepos);
 };
 
-const renderError = (message) => {
-  projectsGrid.innerHTML = '';
-  setStatus(`${escapeHtml(message)} <button type="button" class="retry-btn" id="retry-btn">다시 시도</button>`);
-  document.getElementById('retry-btn').addEventListener('click', loadProjects);
-};
+// 상태(state.projects.status)에 따라 Projects 영역을 통째로 바꿔 그린다
+function renderProjects() {
+  const { status, repos, message } = state.projects;
+  if (status === 'loading') {
+    projectsGrid.innerHTML = '';
+    setStatus('<span class="spinner"></span>프로젝트를 불러오는 중…');
+  } else if (status === 'error') {
+    projectsGrid.innerHTML = '';
+    setStatus(`${escapeHtml(message)} <button type="button" class="retry-btn">다시 시도</button>`);
+  } else if (status === 'empty') {
+    projectsGrid.innerHTML = '';
+    setStatus('표시할 프로젝트가 없습니다.');
+  } else {
+    renderRepos(repos);
+  }
+}
+
+// 이벤트 위임: 「다시 시도」 버튼은 화면을 다시 그릴 때마다 새로 만들어지므로, 버튼마다 핸들러를 붙이지 않고 부모에 한 번만 붙인다
+projectsStatus.addEventListener('click', (event) => {
+  if (event.target.closest('.retry-btn')) loadProjects();
+});
 
 async function loadProjects() {
-  setStatus('<span class="spinner"></span>프로젝트를 불러오는 중…');
-  projectsGrid.innerHTML = '';
+  setState({ projects: { status: 'loading', repos: [], message: '' } });
 
   try {
     const response = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=100`);
@@ -229,9 +256,11 @@ async function loadProjects() {
     }
 
     const repos = await response.json();
-    renderRepos(repos);
+    // filter: 포크한 저장소는 제외
+    const ownRepos = repos.filter((repo) => !repo.fork);
+    setState({ projects: { status: ownRepos.length === 0 ? 'empty' : 'success', repos: ownRepos, message: '' } });
   } catch (error) {
-    renderError(error.message);
+    setState({ projects: { status: 'error', repos: [], message: error.message } });
   }
 }
 
@@ -308,4 +337,5 @@ const renderStats = (repos) => {
   }
 };
 
+renderTheme();   // 저장된 테마를 첫 화면에 바로 적용
 loadProjects();
