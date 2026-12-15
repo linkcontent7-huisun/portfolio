@@ -227,6 +227,7 @@ ul { list-style: none; }
 .photo-strip {
   list-style: none;
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin: 14px 0 0;
   padding: 0;
