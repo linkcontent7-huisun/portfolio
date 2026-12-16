@@ -663,3 +663,7 @@ ul { list-style: none; }
 }
 
 .status { min-height: 0; margin-bottom: 8px; }
+
+/* 카드 안 사진 */
+.look-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: left center; border-radius: 6px; margin-bottom: 10px; }
+.look-photo.photo-right { object-position: 75% center; }
