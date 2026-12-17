@@ -1,35 +1,37 @@
-/* ===== 변수 (파랑 팔레트: 무대 조명) ===== */
 :root {
-  --color-bg: #f6f8fc;
-  --color-bg-alt: #e8eef9;
-  --color-text: #14213d;
-  --color-muted: #4a5878;
-  --color-primary: #1d3f94;
-  --color-primary-hover: #12296a;
-  --color-accent: #3b6fe0;
-  --color-line: #14213d;
-  --color-error: #a33a2b;
+  /* 방향: 방송 큐시트 — 용지 위에 먹, 붉은색은 ON AIR 표시에만 쓴다 */
+  --color-bg: #f2f2ee;          /* 용지 */
+  --color-bg-alt: #e8e9e3;      /* 용지, 한 톤 어둡게 */
+  --color-text: #151515;        /* 먹 */
+  --color-muted: #55584f;       /* 보조 글자 */
+  --color-primary: #151515;     /* 제목은 먹색 */
+  --color-primary-hover: #000000;
+  --color-accent: #d4262c;      /* 큐 레드: 방송 중 표시·링크 강조 */
+  --color-line: #151515;
+  --color-rule: #c4c9bd;        /* 원고지 선 */
+  --color-error: #b3261e;
   --color-success: #2e6b4a;
-  --font-serif: "Cormorant Garamond", "Noto Serif KR", Georgia, serif;
+  --font-serif: "Gowun Batang", "Noto Serif KR", Georgia, serif;
   --font-sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --nav-height: 64px;
-  --radius: 2px;
-  --shadow-soft: 0 6px 24px rgba(0, 0, 0, 0.06);
+  --radius: 0;
+  --shadow-soft: none;
 }
 
 /* 다크 모드 변수 */
 [data-theme="dark"] {
-  --color-bg: #0c1424;
-  --color-bg-alt: #121c33;
-  --color-text: #e8eefc;
-  --color-muted: #a3b3d6;
-  --color-primary: #9db8ff;
+  --color-bg: #1c211e;
+  --color-bg-alt: #232a26;
+  --color-text: #ecece6;
+  --color-muted: #a6a99f;
+  --color-primary: #ecece6;
   --color-primary-hover: #ffffff;
-  --color-accent: #5b8cff;
-  --color-line: #e8eefc;
-  --color-error: #e07b6a;
+  --color-accent: #ff5b50;
+  --color-line: #ecece6;
+  --color-rule: #3a3b36;
+  --color-error: #ff8a80;
   --color-success: #7fbf9a;
-  --shadow-soft: 0 6px 24px rgba(0, 0, 0, 0.4);
+  --shadow-soft: none;
 }
 
 /* ===== 기본 ===== */
@@ -302,6 +304,7 @@ ul { list-style: none; }
 .look-link { font-weight: 500; border-bottom: 1px solid var(--color-line); }
 .card-meta { font-size: 0.85rem; color: var(--color-muted); margin-bottom: 8px; }
 .status { color: var(--color-muted); margin-bottom: 16px; min-height: 1.7em; }
+/* avoid-ai-design-ignore: K13 (실제 불러오는 중 표시) */
 .status .spinner {
   display: inline-block;
   width: 12px; height: 12px;
@@ -440,23 +443,20 @@ ul { list-style: none; }
 }
 
 /* ===== v3: 가운데 정렬 Cover ===== */
-.cover-center .container { text-align: center; }
-.cover-center .cover-cta { justify-content: center; }
-.cover-center .cover-title { margin-left: auto; margin-right: auto; }
 
 /* ===== v3: 기술 스택 그림 (움직이는 언덕) ===== */
 :root {
-  --hill-far: #e4e0d6;
-  --hill-mid: #cfc4ae;
-  --hill-near: #1f2a44;
-  --sun: #c9b79c;
+  --hill-far: #e1e2dc;
+  --hill-mid: #c9ccc2;
+  --hill-near: #151515;
+  --sun: #d4262c;
   --label-near: #f3f1ec;
 }
 [data-theme="dark"] {
-  --hill-far: #25252a;
-  --hill-mid: #33312c;
-  --hill-near: #0d0f18;
-  --sun: #c9b79c;
+  --hill-far: #232321;
+  --hill-mid: #30302c;
+  --hill-near: #0b0b0a;
+  --sun: #ff5b50;
   --label-near: #ece9e2;
 }
 .stack-art { margin: 0; }
@@ -593,14 +593,6 @@ ul { list-style: none; }
 }
 
 #hero { position: relative; overflow: hidden; }
-#hero::before {              /* 무대 조명: 파란 빛 번짐 */
-  content: "";
-  position: absolute;
-  inset: -20% -10% auto -10%;
-  height: 120%;
-  background: radial-gradient(ellipse at 50% 0%, rgba(59, 111, 224, 0.28), transparent 65%);
-  pointer-events: none;
-}
 #hero .container { position: relative; }
 
 @supports (animation-timeline: view()) {
@@ -613,7 +605,6 @@ ul { list-style: none; }
       animation-fill-mode: both, forwards;
     }
     #hero > .container { animation: scene-out linear forwards; animation-timeline: view(); animation-range: exit 0% exit 100%; }
-    #hero::before { animation: spot-drift linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
   }
 }
 
@@ -667,3 +658,77 @@ ul { list-style: none; }
 /* 카드 안 사진 */
 .look-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: left center; border-radius: 6px; margin-bottom: 10px; }
 .look-photo.photo-right { object-position: 75% center; }
+
+
+/* ===== v9: 방송 큐시트 방향 (AI 기본값에서 벗어나기) =====
+   - 첫 화면은 왼쪽 정렬, 배경에 원고지 칸 무늬(방송작가의 원고지)
+   - 붉은색은 "ON AIR" 표시와 링크 강조에만 쓴다
+   - 그림자·둥근 모서리·위로 뜨는 효과를 빼고, 가는 줄(원고지 선)로 구획한다
+   - 영문 대문자 라벨·이탤릭·점(·) 메타 문구·맥 창 장식·숫자 3칸 띠를 쓰지 않는다 */
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+.kicker { font-family: var(--font-sans); font-style: normal; text-transform: none; letter-spacing: 0; font-size: 0.9rem; font-weight: 700; color: var(--color-accent); }
+.post { border-bottom-color: var(--color-rule); }
+.post-title, .sub-title, .look-title, .logo, .cover-title { font-family: var(--font-serif); font-weight: 700; color: var(--color-text); }
+.logo { font-style: normal; font-size: 1.15rem; }
+.feed .group-title { color: var(--color-text); border-bottom-color: var(--color-rule); }
+.voyage-bar::-webkit-progress-value { background: var(--color-accent); }
+
+/* 첫 화면: 제목을 원고지 칸에 한 글자씩 적는다 (방송작가의 원고지) */
+.wongoji { display: flex; flex-direction: column; gap: 6px; line-height: 1; }
+.wongoji .row { display: flex; }
+.wongoji .cell {
+  width: clamp(44px, 11.5vw, 96px); aspect-ratio: 1;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--color-text); margin-left: -1px;
+  font-size: clamp(2rem, 7.6vw, 4.2rem); background: var(--color-bg);
+}
+.wongoji .cell.blank { border-color: var(--color-rule); }
+@media (min-width: 768px) { .cover-title.wongoji { font-size: 1rem; } }
+.cover-title { text-align: left; letter-spacing: -0.02em; }
+.cover-sub { color: var(--color-text); max-width: 28em; }
+.btn { letter-spacing: 0; }
+.btn:hover { transform: none; }
+.btn-solid:hover { background: var(--color-accent); border-color: var(--color-accent); }
+
+/* 사진: 타원·원 대신 각진 사진 */
+.portrait-img { border-radius: 0; padding: 0; border: 1px solid var(--color-line); max-width: 300px; }
+.portrait figcaption { font-family: var(--font-sans); font-style: normal; font-size: 0.85rem; }
+.photo-strip img { border-radius: 0; width: 72px; height: 72px; }
+.photo-strip img:hover { transform: none; box-shadow: none; }
+.tag { border-radius: 0; border-color: var(--color-rule); }
+.tag:hover { background: var(--color-text); color: var(--color-bg); }
+
+/* 카드: 평평하게, 가는 줄만 */
+.look { border-color: var(--color-rule); background: transparent; box-shadow: none; }
+.look:hover { transform: none; box-shadow: none; border-color: var(--color-text); }
+.look-no { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; font-family: var(--font-sans); font-style: normal; }
+.look-no span:first-child { font-weight: 700; color: var(--color-text); }
+.look-photo { border-radius: 0; }
+.look-link { border-bottom: 2px solid var(--color-accent); }
+.card-meta { display: flex; gap: 12px; }
+
+/* 대표 서비스: 창 장식 없이 주소줄만 */
+.browser { border-radius: 0; box-shadow: none; border-color: var(--color-line); }
+.browser:hover { transform: none; box-shadow: none; }
+.browser-bar { padding: 8px 12px; }
+.browser-bar em { margin-left: 0; }
+.service-lead strong { color: var(--color-text); background: linear-gradient(transparent 62%, rgba(212, 38, 44, 0.25) 62%); }
+.service-facts { font-size: 1rem; margin: 0 0 22px; }
+
+/* GitHub 숫자: 채운 카드 대신 가는 줄 */
+.stats-card, [data-theme="dark"] .stats-card { background: transparent; color: var(--color-text); border: 0; border-top: 2px solid var(--color-line); border-bottom: 1px solid var(--color-rule); padding: 20px 0; box-shadow: none; }
+.count, [data-theme="dark"] .count { color: var(--color-text); }
+.stats-sub, [data-theme="dark"] .stats-sub { color: var(--color-text); }
+.lang-fill::-webkit-progress-bar { background: var(--color-rule); border-radius: 0; }
+.lang-fill::-webkit-progress-value { background: var(--color-text); border-radius: 0; }
+.lang-fill::-moz-progress-bar { background: var(--color-text); border-radius: 0; }
+
+/* 도구 그림 */
+.stack-svg { border-color: var(--color-rule); }
+
+/* 아래쪽 띠 */
+.site-footer { background: var(--color-text); color: var(--color-bg); }
+.theme-toggle { border-radius: 0; }
+.scroll-top { border-radius: 0; }
+.field input:focus, .field textarea:focus { border-bottom-color: var(--color-accent); }
