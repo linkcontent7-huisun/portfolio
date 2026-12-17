@@ -678,10 +678,10 @@ ul { list-style: none; }
 .wongoji { display: flex; flex-direction: column; gap: 6px; line-height: 1; }
 .wongoji .row { display: flex; }
 .wongoji .cell {
-  width: clamp(44px, 11.5vw, 96px); aspect-ratio: 1;
+  width: clamp(44px, 11.5vw, 72px); aspect-ratio: 1;
   display: flex; align-items: center; justify-content: center;
   border: 1px solid var(--color-text); margin-left: -1px;
-  font-size: clamp(2rem, 7.6vw, 4.2rem); background: var(--color-bg);
+  font-size: clamp(2rem, 7.6vw, 3.2rem); background: var(--color-bg);
 }
 .wongoji .cell.blank { border-color: var(--color-rule); }
 @media (min-width: 768px) { .cover-title.wongoji { font-size: 1rem; } }
@@ -732,3 +732,70 @@ ul { list-style: none; }
 .theme-toggle { border-radius: 0; }
 .scroll-top { border-radius: 0; }
 .field input:focus, .field textarea:focus { border-bottom-color: var(--color-accent); }
+
+/* ===== v10: 구조 재구성 — 같은 모양 카드의 반복을 없앤다 =====
+   첫 화면은 글 + 큰 사진, 보도는 큐시트(시각표) 목록, 작품은 표, 활동은 큰 사진, 도구는 글 목록.
+   섹션마다 모양이 다르다. 스크롤 때 커졌다 작아지는 효과는 빼고 살짝 올라오며 나타나기만 한다. */
+.hero-grid { display: grid; gap: 28px; align-items: end; }
+.hero-photo { margin: 0; }
+.hero-photo img { width: 100%; max-height: 520px; object-fit: cover; object-position: 50% 20%; border: 1px solid var(--color-line); }
+.hero-photo figcaption { font-size: 0.8rem; color: var(--color-muted); margin-top: 8px; }
+
+.about-grid { display: grid; gap: 28px; align-items: start; }
+.sheet { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sheet li:first-child { grid-column: 1 / -1; }
+.sheet img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--color-rule); }
+.sheet li:first-child img { aspect-ratio: 16 / 10; }
+
+/* 보도: 시각표 */
+.cuesheet { list-style: none; border-top: 2px solid var(--color-line); }
+.cue { display: grid; gap: 4px 20px; padding: 16px 0; border-bottom: 1px solid var(--color-rule); }
+.cue time { font-variant-numeric: tabular-nums; font-weight: 700; }
+.cue-src { font-size: 0.85rem; color: var(--color-muted); }
+.cue h3 { font-family: var(--font-serif); font-size: 1.15rem; margin: 2px 0 4px; }
+.cue p { font-size: 0.92rem; }
+
+/* 작품: 표 */
+.worklist { list-style: none; border-top: 2px solid var(--color-line); margin-bottom: 8px; }
+.work { display: grid; gap: 8px 24px; padding: 18px 0; border-bottom: 1px solid var(--color-rule); }
+.work-code strong { display: block; font-family: var(--font-serif); font-size: 1.3rem; }
+.work-code span { font-size: 0.85rem; color: var(--color-muted); }
+.work-main h3 { font-family: var(--font-serif); font-size: 1.2rem; margin-bottom: 4px; }
+.work-main p { font-size: 0.92rem; }
+.work-side { display: grid; grid-template-columns: 56px 1fr; gap: 2px 10px; font-size: 0.85rem; color: var(--color-muted); }
+.work-side dd { margin: 0; color: var(--color-text); }
+
+/* 활동: 큰 사진 */
+.shots { display: grid; gap: 28px; }
+.shot { margin: 0; }
+.shot img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid var(--color-rule); margin-bottom: 10px; }
+.shot figcaption span { font-size: 0.85rem; color: var(--color-accent); font-weight: 700; }
+.shot h3 { font-family: var(--font-serif); font-size: 1.2rem; margin: 2px 0 4px; }
+.shot p { font-size: 0.92rem; margin-bottom: 6px; }
+
+/* 도구: 글 목록 */
+.toolsheet { display: grid; grid-template-columns: 96px 1fr; gap: 10px 20px; border-top: 2px solid var(--color-line); padding-top: 16px; }
+.toolsheet dt { font-weight: 700; }
+.toolsheet dd { margin: 0; }
+
+/* GitHub에서 불러온 저장소: 카드 대신 줄 */
+#projects-grid.feed { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 28px; }
+#projects-grid .look { border: 0; border-top: 1px solid var(--color-rule); padding: 12px 0; background: transparent; }
+#projects-grid .look:hover { border-top-color: var(--color-text); }
+
+@media (min-width: 768px) {
+  .hero-grid { grid-template-columns: 1.2fr 0.8fr; gap: 48px; }
+  .about-grid { grid-template-columns: 1fr 1fr; gap: 48px; }
+  .cue { grid-template-columns: 110px 1fr auto; align-items: baseline; }
+  .work { grid-template-columns: 110px 1.3fr 1fr auto; align-items: start; }
+  .shots { grid-template-columns: 1fr 1fr; }
+}
+
+/* 스크롤: 커졌다 작아지는 장면 효과 대신, 살짝 올라오며 나타나기 */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .post > .container, #hero > .container { animation: none; }
+    .post.reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .post.reveal.visible { opacity: 1; transform: none; }
+  }
+}
