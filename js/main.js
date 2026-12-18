@@ -198,13 +198,14 @@ const repoCard = ({ name, html_url, description, language, stargazers_count }, k
 
 // 성공 상태: 저장소(내 것만, 비어 있지 않음)를 코드별로 묶어 카드로 그린다
 const renderRepos = (ownRepos) => {
-  // 코드(A·B·M·E)별로 묶고, 묶음 안에서는 코드 순서로 정렬
+  // [reduce] 코드(A·B·M·E)별로 묶고, 묶음 안에서는 코드 순서로 정렬
   const groups = ownRepos.reduce((acc, repo) => {
     const { letter, key } = getCode(repo);
     (acc[letter] = acc[letter] || []).push({ repo, key });
     return acc;
   }, {});
 
+  // [filter] 저장소가 있는 묶음만 → [map] 묶음마다 카드 HTML 문자열 → join으로 한 덩어리로 렌더
   projectsGrid.innerHTML = GROUP_ORDER
     .filter((letter) => groups[letter])
     .map((letter) => {
@@ -246,6 +247,8 @@ async function loadProjects() {
   setState({ projects: { status: 'loading', repos: [], message: '' } });
 
   try {
+    // [정상 흐름] fetch → response.ok → json() → 포크 제외 → success 또는 empty
+    // [예외 흐름] 403(요청 한도)·그 밖의 오류 코드는 Error를 던져 catch로 보내고, 네트워크 오류도 같은 catch로 간다
     const response = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=100`);
 
     if (response.status === 403) {
