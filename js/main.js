@@ -183,6 +183,8 @@ const getCode = ({ name, description }) => {
   return match ? { letter: match[1], key: `${match[1]}${match[2]}-${match[3]}` } : { letter: '기타', key: name };
 };
 
+// 포트폴리오에 보이지 않게 할 저장소 이름
+const HIDDEN_REPOS = ['codyssey_A2-2', 'codyssey_A2-3'];
 const GROUP_ORDER = ['A', 'B', 'M', 'E', '기타'];
 const groupTitle = (letter) => (letter === '기타' ? '그 밖의 저장소' : `${letter} 프로젝트`);
 
@@ -259,8 +261,8 @@ async function loadProjects() {
     }
 
     const repos = await response.json();
-    // filter: 포크한 저장소는 제외
-    const ownRepos = repos.filter((repo) => !repo.fork);
+    // filter: 포크한 저장소와 숨기기로 한 저장소는 제외
+    const ownRepos = repos.filter((repo) => !repo.fork && !HIDDEN_REPOS.includes(repo.name));
     setState({ projects: { status: ownRepos.length === 0 ? 'empty' : 'success', repos: ownRepos, message: '' } });
   } catch (error) {
     setState({ projects: { status: 'error', repos: [], message: error.message } });
