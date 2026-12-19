@@ -799,3 +799,108 @@ ul { list-style: none; }
     .post.reveal.visible { opacity: 1; transform: none; }
   }
 }
+
+/* ===== v11: 갤러리형 미니멀 (참고: richiemeldrum.com/profile의 구성 방식) =====
+   흰 바탕·검정 글자·가는 글씨, 큰 여백, 연한 회색의 큰 제목, 햄버거 전용 메뉴.
+   참고 사이트의 글·사진·로고는 쓰지 않고, 화면을 짜는 방식만 따랐다. */
+:root {
+  --color-bg: #ffffff;
+  --color-bg-alt: #ffffff;
+  --color-text: #292a2c;
+  --color-primary: #000000;
+  --color-primary-hover: #000000;
+  --color-muted: #6b6b6b;
+  --color-accent: #000000;
+  --color-line: #e4e4e4;
+  --color-rule: #d6d6d6;
+  --color-ghost: #858585;       /* 큰 제목용 연회색 (큰 글자 기준 3:1 이상) */
+  --font-serif: var(--font-sans);
+  --nav-height: 72px;
+}
+[data-theme="dark"] {
+  --color-bg: #111111;
+  --color-bg-alt: #111111;
+  --color-text: #e8e8e8;
+  --color-primary: #ffffff;
+  --color-primary-hover: #ffffff;
+  --color-muted: #a0a0a0;
+  --color-accent: #ffffff;
+  --color-line: #2c2c2c;
+  --color-rule: #3a3a3a;
+  --color-ghost: #8a8a8a;
+}
+body { font-weight: 300; font-size: 1.0625rem; line-height: 1.9; }
+strong, b { font-weight: 500; }
+.container { width: min(1040px, 86%); }
+
+/* 섹션: 큰 여백, 구분선 없음 */
+.post { padding: clamp(88px, 14vw, 200px) 0; border-bottom: 0; }
+.post-alt { background: transparent; }
+.kicker { font-size: 0.9rem; font-weight: 400; color: var(--color-muted); letter-spacing: 0; margin-bottom: 20px; }
+.post-title, .sub-title, .look-title, .logo, .cover-title { font-family: var(--font-sans); font-weight: 300; }
+.post-title {
+  font-size: clamp(2.2rem, 6.4vw, 5rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--color-ghost);
+  margin-bottom: clamp(36px, 6vw, 80px);
+}
+.sub-title { font-size: 1.5rem; color: var(--color-text); }
+
+/* 머리말: 이름 로고 + 햄버거만. 메뉴는 전체 화면으로 열린다 */
+.site-header { top: 0; }
+.site-header.scrolled { background: var(--color-bg); border-bottom-color: transparent; }
+.navbar { width: min(1180px, 90%); position: relative; z-index: 2; gap: 16px; }
+.logo { font-style: normal; font-size: 1.2rem; font-weight: 500; letter-spacing: 0.02em; margin-right: auto; }
+.hamburger { display: flex; }
+.hamburger span { height: 1.5px; }
+.nav-menu {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 1;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 0 8vw;
+  margin: 0;
+  background: var(--color-bg);
+  border-bottom: 0;
+}
+.nav-menu.active { display: flex; }
+.nav-menu a { padding: 0; font-size: clamp(2rem, 7vw, 4.2rem); font-weight: 300; line-height: 1.3; color: var(--color-text); letter-spacing: -0.02em; }
+.nav-menu a:hover { color: var(--color-ghost); }
+.theme-toggle { border-radius: 0; border-color: var(--color-rule); font-weight: 400; }
+
+/* 버튼: 검정 면 + 흰 글자, 모서리 직각 */
+.btn { border-radius: 0; font-weight: 400; }
+.btn-solid { background: var(--color-primary); color: var(--color-bg); border-color: var(--color-primary); }
+.btn-solid:hover { background: transparent; color: var(--color-primary); border-color: var(--color-primary); }
+.btn-line { background: transparent; color: var(--color-text); border-color: var(--color-text); }
+.btn-line:hover { background: var(--color-primary); color: var(--color-bg); }
+
+/* 첫 화면: 넓은 여백 속에 사진 한 장, 제목은 가는 선의 원고지 */
+.cover { min-height: min(88vh, 760px); padding: 0; display: flex; align-items: flex-end; }
+#hero .container { padding-bottom: clamp(40px, 8vw, 96px); }
+.hero-grid { align-items: end; }
+.hero-photo img { border: 0; max-height: 560px; }
+.wongoji .cell { border-color: var(--color-rule); font-weight: 300; background: transparent; }
+.cover-sub { font-weight: 300; font-size: 1.1rem; }
+
+/* 목록: 작은 회색 글씨 위주, 선은 아주 연하게 */
+.cuesheet { border-top: 0; }
+.cue { border-bottom: 1px solid var(--color-line); padding: 22px 0; }
+.cue time { font-weight: 400; color: var(--color-muted); }
+.cue h3, .shot h3, .work h3 { font-weight: 400; }
+.cue p, .shot p { color: var(--color-muted); }
+.work-main p, .work-side dd, .toolsheet dd { color: var(--color-muted); }
+.shot { border-top: 1px solid var(--color-line); }
+.shot figcaption span { color: var(--color-muted); font-weight: 400; }
+.sheet img, .hero-photo img, .shot img { border: 0; }
+.look-link, .text-link { border-bottom: 1px solid var(--color-text); }
+.reveal { transform: translateY(14px); transition: opacity 1s ease, transform 1s ease; }
+.post { padding: clamp(72px, 11vw, 160px) 0; }
+.post-title { word-break: keep-all; overflow-wrap: break-word; font-size: clamp(2rem, 5.6vw, 4.4rem); }
+.service-lead strong { background: none; color: var(--color-text); font-weight: 500; border-bottom: 1px solid var(--color-text); }
+.logo, .hamburger, .theme-toggle { position: relative; z-index: 3; }

@@ -1,29 +1,33 @@
 ---
 version: alpha
 name: 노희선 Portfolio
-description: 방송작가였던 사람이 AI로 직접 만들고 무대에서 설명한다는 이야기를, 방송 큐시트와 원고지의 질서로 보여 주는 포트폴리오.
+description: 방송작가였던 사람이 AI로 직접 만들고 무대에서 설명한다는 이야기를, 흰 여백과 가는 글씨로 조용히 보여 주는 갤러리형 포트폴리오.
 colors:
-  ground: "#f2f2ee"      # 용지: 기본 바탕
-  ground-alt: "#e8e9e3"  # 용지, 한 톤 어둡게: 구역 구분
-  ink: "#151515"         # 먹: 본문·제목·선
-  muted: "#55584f"       # 보조 글자
-  rule: "#c4c9bd"        # 원고지 선: 가는 구분선
-  signal: "#d4262c"      # 큐 레드: 라벨과 링크 밑줄에만
-  ground-dark: "#1c211e" # 다크 모드 바탕
-  ink-dark: "#ecece6"
-  signal-dark: "#ff5b50"
+  ground: "#ffffff"      # 바탕
+  ink: "#292a2c"         # 본문
+  black: "#000000"       # 버튼 면, 링크 밑줄
+  muted: "#6b6b6b"       # 보조 글자
+  ghost: "#858585"       # 큰 제목용 연회색 (큰 글자 기준 3:1 이상)
+  line: "#e4e4e4"        # 아주 연한 구분선
+  ground-dark: "#111111" # 다크 모드 바탕
+  ink-dark: "#e8e8e8"
 typography:
   display:
-    fontFamily: "Gowun Batang"
-    fontWeight: 700
+    fontFamily: "Noto Sans KR"
+    fontWeight: 300
   body:
     fontFamily: "Noto Sans KR"
-    lineHeight: 1.8
+    fontWeight: 300
+    lineHeight: 1.9
 rounded:
   none: 0px
 ---
 
 # 디자인 정의서 — 노희선 Portfolio
+
+## 2026-12-19 갱신: 갤러리형 미니멀
+
+richiemeldrum.com/profile의 **화면 짜는 방식**을 따라 다시 정했습니다. 글·사진·로고는 쓰지 않았습니다. 따라 한 것: 흰 바탕과 큰 여백, 가는 글씨 한 가지 글꼴, 섹션 제목을 연회색 큰 글씨로, 햄버거만 있는 머리말(누르면 전체 화면 메뉴), 검정 직각 버튼, 작은 회색 목록. 원고지 칸 제목과 큐시트·표 같은 목록 구조는 그대로 두었고, 붉은 강조색은 없앴습니다. 아래 「한 줄 방향」 이후의 색·글꼴 설명 중 이 항목과 다른 것은 옛 정의입니다.
 
 ## 한 줄 방향
 
