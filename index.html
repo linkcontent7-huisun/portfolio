@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=13">
-  <script src="js/main.js?v=11" defer></script>
+  <script src="js/main.js?v=12" defer></script>
 </head>
 <body>
 
@@ -220,7 +220,10 @@
 
         <h3 class="sub-title">GitHub에서 불러온 저장소</h3>
         <p id="projects-status" class="status" role="status" aria-live="polite"></p>
-        <div id="projects-grid" class="feed"></div>
+        <details id="repos-fold" class="repos-fold" hidden>
+          <summary>저장소 전체 보기 (<span id="repos-count"></span>)</summary>
+          <div id="projects-grid" class="feed"></div>
+        </details>
       </div>
     </section>
 
