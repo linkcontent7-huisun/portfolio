@@ -928,3 +928,10 @@ strong, b { font-weight: 500; }
 @media (min-width: 1024px) {
   #projects-grid.feed { grid-template-columns: repeat(3, 1fr); gap: 0 32px; }
 }
+
+/* 저장소 카드 접기 */
+.repos-fold > summary { cursor: pointer; padding: 12px 0; border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); font-weight: 400; list-style: none; }
+.repos-fold > summary::-webkit-details-marker { display: none; }
+.repos-fold > summary::after { content: " +"; color: var(--color-muted); }
+.repos-fold[open] > summary::after { content: " −"; }
+.repos-fold[open] > summary { margin-bottom: 8px; }

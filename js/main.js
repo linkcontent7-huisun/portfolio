@@ -15,6 +15,8 @@ const scrollTopBtn = document.getElementById('scroll-top');
 const voyageFill = document.getElementById('voyage-fill');
 const projectsGrid = document.getElementById('projects-grid');
 const projectsStatus = document.getElementById('projects-status');
+const reposFold = document.getElementById('repos-fold');     // 저장소 카드를 접어 두는 <details>
+const reposCount = document.getElementById('repos-count');
 const contactForm = document.getElementById('contact-form');
 const revealElements = document.querySelectorAll('.reveal');
 const navLinks = document.querySelectorAll('.nav-link');
@@ -220,6 +222,8 @@ const renderRepos = (ownRepos) => {
     .join('');
 
   setStatus('');
+  reposCount.textContent = `${ownRepos.length}개`;
+  reposFold.hidden = false;   // 성공했을 때만 접이식 목록을 보여 준다
   renderStats(ownRepos);
 };
 
@@ -227,12 +231,15 @@ const renderRepos = (ownRepos) => {
 function renderProjects() {
   const { status, repos, message } = state.projects;
   if (status === 'loading') {
+    reposFold.hidden = true;
     projectsGrid.innerHTML = '';
     setStatus('<span class="spinner"></span>프로젝트를 불러오는 중…');
   } else if (status === 'error') {
+    reposFold.hidden = true;
     projectsGrid.innerHTML = '';
     setStatus(`${escapeHtml(message)} <button type="button" class="retry-btn">다시 시도</button>`);
   } else if (status === 'empty') {
+    reposFold.hidden = true;
     projectsGrid.innerHTML = '';
     setStatus('표시할 프로젝트가 없습니다.');
   } else {
