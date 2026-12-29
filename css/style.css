@@ -935,3 +935,6 @@ strong, b { font-weight: 500; }
 .repos-fold > summary::after { content: " +"; color: var(--color-muted); }
 .repos-fold[open] > summary::after { content: " −"; }
 .repos-fold[open] > summary { margin-bottom: 8px; }
+
+/* v13: 사진 없는 출간 카드 */
+.shot-text { grid-template-columns: 1fr; }
