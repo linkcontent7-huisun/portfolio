@@ -936,5 +936,5 @@ strong, b { font-weight: 500; }
 .repos-fold[open] > summary::after { content: " −"; }
 .repos-fold[open] > summary { margin-bottom: 8px; }
 
-/* v13: 사진 없는 출간 카드 */
-.shot-text { grid-template-columns: 1fr; }
+/* v13: 책 표지는 세로형이라 동그라미 대신 네모로 */
+.shot-book img { width: 72px; height: auto; aspect-ratio: auto; border-radius: 3px; }
